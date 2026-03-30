@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Predictions</title>
+    <style>
+        .prediction-page{
+            padding: 10px;
+            width: 80%;
+            height: 900px;
+            background-color: beige;
+            margin: auto;
+        }
+        .logout{
+            margin-top: 10px;
+            width: 100%;
+            text-align: end;
+            
+        }
+        .logout a{
+           
+            text-decoration: none;
+            padding: 10px;
+            border: 1px solid black;
+            color: black;
+            border-radius: 5px;
+            background-color: orangered;
+        }
+        .all-predictions{
+            margin-top: 10px;
+            padding: 10px;
+            
+        }
+
+        /* General table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    margin-top: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Table header */
+th {
+    background-color: rgb(87, 143, 140); /* Green header */
+    color: white;
+    padding: 10px;
+    text-align: left;
+    font-size: 14px;
+}
+
+/* Table cells */
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    font-size: 13px;
+}
+
+/* Alternate row coloring */
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Hover effect */
+tr:hover {
+    background-color: #f1f1f1;
+    transition: background-color 0.3s ease;
+}
+
+/* Optional: wrap text if it's too long */
+td, th {
+    word-wrap: break-word;
+    max-width: 150px;
+}
+
+/* Optional: style table captions if needed */
+caption {
+    caption-side: top;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px;
+}
+    </style>
+</head>
+<body>
+<div class="prediction-page"> 
+    <div class="logout">
+        <a href="/logout"><b>Logout</b> </a>
+    </div>
+
+    <div class="all-predictions">
+        <h2>All Predictions</h2>
+
+<table border="1">
+<tr>
+<th>CIN</th><th>Prenom</th><th>Name</th>
+<th>Pregnancies</th><th>Glucose</th><th>BP</th><th>SkinThickness</th>
+<th>BMI</th><th>DPF</th><th>Age</th><th>Result</th><th>Probability</th><th>Created At</th>
+</tr>
+{% for record in records %}
+<tr>
+
+<td>{{ record["cin"] }}</td>
+<td>{{ record["name"] }}</td>
+<td>{{ record["prenom"] }}</td>
+<td>{{ record["pregnancies"] }}</td>
+<td>{{ record["glucose"] }}</td>
+<td>{{ record["blood_pressure"] }}</td>
+<td>{{ record["skin_thickness"] }}</td>
+<td>{{ record["bmi"] }}</td>
+<td>{{ record["dpf"] }}</td>
+<td>{{ record["age"] }}</td>
+<td>{{ record["result"] }}</td>
+<td>{{ record["probability"] }}</td>
+<td>{{ record["created_at"] }}</td>
+
+
+
+
+
+
+</tr>
+{% endfor %}
+</table>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
